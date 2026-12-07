@@ -1,0 +1,119 @@
+# Lists server.json in the Official MCP Registry (registry.modelcontextprotocol.io).
+#
+# Runs on every push to main that changes server.json, and by hand (Actions > Publish to MCP
+# Registry > Run workflow). It signs in as this repository (GitHub OIDC): no token is stored, and
+# the registry lets it publish io.github.twosheep-io/* names.
+#
+# A release:
+#   1. Publish the npm package from the TwoSheep monorepo (npm run publish:mcp). The registry checks
+#      that the package's package.json names this server (mcpName), so npm needs the version first.
+#   2. Set "version" and packages[0].version in server.json to that version, and push to main.
+#
+# A version the registry already lists is skipped, so a push that changes server.json without a new
+# version publishes nothing. If npm doesn't have the version yet, the run fails: publish it to npm,
+# then run this workflow again by hand.
+name: Publish to MCP Registry
+
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # the GitHub OIDC sign-in to the registry
+      contents: read
+    env:
+      # Pinned, and its Sigstore bundle verified below. Upgrade it deliberately; never use releases/latest.
+      MCP_PUBLISHER_VERSION: v1.8.23
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Read server.json
+        id: server
+        run: |
+          set -euo pipefail
+          name="$(jq -r .name server.json)"
+          version="$(jq -r .version server.json)"
+          package="$(jq -r '.packages[0].identifier' server.json)"
+          package_version="$(jq -r '.packages[0].version' server.json)"
+          if [ "$version" != "$package_version" ]; then
+            echo "::error::server.json's version ($version) and its npm package's ($package_version) differ"
+            exit 1
+          fi
+          {
+            echo "name=$name"
+            echo "version=$version"
+            echo "package=$package"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Already listed?
+        id: listed
+        env:
+          NAME: ${{ steps.server.outputs.name }}
+          VERSION: ${{ steps.server.outputs.version }}
+        run: |
+          set -euo pipefail
+          encoded="$(jq -rn --arg n "$NAME" '$n | @uri')"
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            "https://registry.modelcontextprotocol.io/v0.1/servers/$encoded/versions/$VERSION")"
+          echo "The registry answered $status for $NAME $VERSION"
+          if [ "$status" = 200 ]; then
+            echo "listed=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME $VERSION is already in the registry: nothing to publish"
+          else
+            echo "listed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check npm has the version, naming this server
+        if: steps.listed.outputs.listed == 'false'
+        env:
+          NAME: ${{ steps.server.outputs.name }}
+          VERSION: ${{ steps.server.outputs.version }}
+          PACKAGE: ${{ steps.server.outputs.package }}
+        run: |
+          set -euo pipefail
+          mcp_name="$(npm view "$PACKAGE@$VERSION" mcpName 2>/dev/null || true)"
+          if [ "$mcp_name" != "$NAME" ]; then
+            echo "::error::npm's $PACKAGE@$VERSION has mcpName '$mcp_name', not '$NAME', or isn't published. Publish it to npm first (npm run publish:mcp in the monorepo), then run this workflow again."
+            exit 1
+          fi
+          echo "npm's $PACKAGE@$VERSION names $NAME"
+
+      - name: Install cosign
+        if: steps.listed.outputs.listed == 'false'
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        if: steps.listed.outputs.listed == 'false'
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Sign in to the registry (GitHub OIDC)
+        if: steps.listed.outputs.listed == 'false'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server.json
+        if: steps.listed.outputs.listed == 'false'
+        run: ./mcp-publisher publish
