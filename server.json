@@ -3,7 +3,7 @@
   "name": "io.github.twosheep-io/mcp",
   "title": "TwoSheep.io",
   "description": "MCP server for TwoSheep.io, a free online alternative to Catan (2-8 players, maps & lobbies).",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "repository": {
     "url": "https://github.com/twosheep-io/mcp",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "identifier": "@2sheep/mcp",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "transport": {
         "type": "stdio"
       }
