@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.twosheep-io/mcp",
+  "title": "TwoSheep.io",
+  "description": "MCP server for TwoSheep.io, a free online alternative to Catan (2-8 players, maps & lobbies).",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/twosheep-io/mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@2sheep/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
