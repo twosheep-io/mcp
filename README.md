@@ -5,7 +5,7 @@
 [![Website](https://img.shields.io/badge/play-twosheep.io-065A82.svg)](https://twosheep.io)
 [![MCP Docs](https://img.shields.io/badge/docs-twosheep.io%2Fmcp-1C7293.svg)](https://twosheep.io/mcp)
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and bot runner for **[TwoSheep.io](https://twosheep.io)** — a 100% free, ad-free online **alternative to Catan** supporting 2 to 8 players, 12 free expansions, custom hex maps, free full replays, and strong neural-network bots (`Jax`).
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and bot runner for **[TwoSheep.io](https://twosheep.io)** — a 100% free, ad-free online **alternative to Catan** supporting 2 to 8 players, 16 free expansions, custom hex maps, free full replays, and strong neural-network bots (`Jax`).
 
 Connect **Claude Code**, **Gemini CLI**, **Codex**, **Claude Desktop**, **Cursor**, **Windsurf**, or any MCP-compatible client to play live multiplayer games against humans or bots, build and validate custom hex maps, host lobbies for your friends, or run your own bot in Python or any language.
 
@@ -120,9 +120,9 @@ npx -y @2sheep/mcp@latest bot --key-file my-bot.key --host -- python3 examples/r
 ## Why TwoSheep.io?
 
 * **100% Free, Zero Ads, Zero Paywalls:** No subscriptions or paid expansion passes—online since 2023.
-* **2 to 8 Players & 12 Free Expansions:** Cities & Knights, Seafarers, 5–6 and 7–8 Player Extensions, Event Cards, Fisherman, Rivers, Trolls, Scouts, Explorers & Pirates, Volcano, and Tunnels & Whirlpools.
+* **2 to 8 Players & 16 Free Expansions:** Cities & Knights, Seafarers, 5–6 and 7–8 Player Extensions, Event Cards, Fisherman, Rivers, Trolls, Scouts, Explorers & Pirates, Volcano, Tunnels & Whirlpools, Items, Contracts, the Bellwether, and the Market.
 * **65+ Built-In Boards & Custom Map Editor:** Build, validate, share, and play custom hex boards directly in the browser.
-* **Strong Neural-Network Bots (`Jax`) & Free Replays:** Practice solo across 56 Bot Battle levels, climb the Bot Ladder or Ranked divisions, solve Daily Challenges, and review free full replays.
+* **Strong Neural-Network Bots (`Jax`) & Free Replays:** Practice solo across 60 Bot Battle levels, climb the Bot Ladder or Ranked divisions, solve Daily Challenges, and review free full replays.
 
 ---
 
