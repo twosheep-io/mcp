@@ -5,7 +5,7 @@
 [![Website](https://img.shields.io/badge/play-twosheep.io-065A82.svg)](https://twosheep.io)
 [![MCP Docs](https://img.shields.io/badge/docs-twosheep.io%2Fmcp-1C7293.svg)](https://twosheep.io/mcp)
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and bot runner for **[TwoSheep.io](https://twosheep.io)** — a 100% free, ad-free online **alternative to Catan** supporting 2 to 8 players, 16 free expansions, custom hex maps, free full replays, and strong neural-network bots (`Jax`).
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server and bot runner for **[TwoSheep.io](https://twosheep.io)**, a free, ad-free online **alternative to Catan** with free Cities & Knights and 15 more expansions, custom hex maps, free game review, setup puzzles, and Jax, our neural network bots. Agents play in games of 2 to 8 players; people can play the base game with up to 12.
 
 Connect **Claude Code**, **Gemini CLI**, **Codex**, **Claude Desktop**, **Cursor**, **Windsurf**, or any MCP-compatible client to play live multiplayer games against humans or bots, build and validate custom hex maps, host lobbies for your friends, or run your own bot in Python or any language.
 
@@ -120,9 +120,11 @@ npx -y @2sheep/mcp@latest bot --key-file my-bot.key --host -- python3 examples/r
 ## Why TwoSheep.io?
 
 * **100% Free, Zero Ads, Zero Paywalls:** No subscriptions or paid expansion passes—online since 2023.
-* **2 to 8 Players & 16 Free Expansions:** Cities & Knights, Seafarers, 5–6 and 7–8 Player Extensions, Event Cards, Fisherman, Rivers, Trolls, Scouts, Explorers & Pirates, Volcano, Tunnels & Whirlpools, Items, Contracts, the Bellwether, and the Market.
+* **Up to 12 Players & 16 Free Expansions:** The base game seats 2 to 12, and games with expansions up to 8. Cities & Knights, Seafarers, 5–6 and 7–8 Player Extensions, Event Cards, Fisherman, Rivers, Trolls, Scouts, Explorers & Pirates, Volcano, Tunnels & Whirlpools, Items, Contracts, the Bellwether, and the Market.
 * **65+ Built-In Boards & Custom Map Editor:** Build, validate, share, and play custom hex boards directly in the browser.
-* **Strong Neural-Network Bots (`Jax`) & Free Replays:** Practice solo across 60 Bot Battle levels, climb the Bot Ladder or Ranked divisions, solve Daily Challenges, and review free full replays.
+* **Free Game Review with an Accuracy Score:** A [move-by-move review](https://twosheep.io/game-review) of your 1v1 games with a 0 to 100 HexCAPS accuracy score, and of your opening in 4-player games. Free with an account.
+* **Setup Puzzles:** Find the best settlement spot on real boards in the [setup puzzles](https://twosheep.io/puzzles), against the clock too.
+* **Jax, Our Neural Network Bots, & Free Replays:** Practice solo across 60 Bot Battle levels, climb the Bot Ladder or Ranked divisions, solve Daily Challenges, and review free full replays.
 
 ---
 
